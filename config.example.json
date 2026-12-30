@@ -1,0 +1,22 @@
+{
+  "host": "0.0.0.0",
+  "port": 8787,
+  "secretPath": "REPLACE-WITH-AT-LEAST-16-CHARS",
+  "timeoutMs": 4000,
+  "historyLimit": 200,
+  "allowCommandProviders": false,
+  "providers": [
+    { "name": "demo", "type": "demo" },
+    { "name": "local", "type": "file", "options": { "path": "./projects.json", "staleAfterSeconds": 900 } },
+    {
+      "name": "status-api",
+      "type": "http",
+      "options": {
+        "url": "https://status.example.test/api/summary",
+        "bearer": "replace-me",
+        "jsonPath": "data.services"
+      }
+    },
+    { "name": "github", "type": "github", "options": { "owner": "aleminemintr-gif", "limit": 50 } }
+  ]
+}

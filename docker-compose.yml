@@ -1,0 +1,12 @@
+services:
+  subagent-v0:
+    build: .
+    ports:
+      - "127.0.0.1:8787:8787"
+    environment:
+      SECRET_PATH: ${SECRET_PATH:?set SECRET_PATH to a random 32+ character string}
+      SUBAGENT_CONFIG: /config/config.json
+    volumes:
+      - ./config.json:/config/config.json:ro
+      - ./state:/app/state
+    restart: unless-stopped

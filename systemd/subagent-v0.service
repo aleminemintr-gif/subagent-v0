@@ -1,0 +1,24 @@
+[Unit]
+Description=subagent-v0 project status endpoint
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=subagent
+Group=subagent
+WorkingDirectory=/opt/subagent-v0
+Environment=SUBAGENT_CONFIG=/etc/subagent-v0/config.json
+Environment=SUBAGENT_STATE_DIR=/var/lib/subagent-v0
+ExecStart=/usr/bin/node /opt/subagent-v0/bin/server.js
+Restart=on-failure
+RestartSec=3
+StateDirectory=subagent-v0
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/subagent-v0
+
+[Install]
+WantedBy=multi-user.target

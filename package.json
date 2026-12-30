@@ -1,0 +1,16 @@
+{
+  "name": "subagent-v0",
+  "version": "1.0.0",
+  "description": "Standalone project-status sub-agent: one HTTP endpoint that aggregates project health from pluggable sources, plus a small command queue.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=18.17" },
+  "bin": { "subagent-v0": "bin/server.js" },
+  "scripts": {
+    "start": "node bin/server.js",
+    "start:demo": "node bin/server.js --demo",
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/server.js && node --check src/aggregate.js && node --check src/providers/index.js"
+  },
+  "files": ["src", "bin", "docs", "config.example.json"]
+}

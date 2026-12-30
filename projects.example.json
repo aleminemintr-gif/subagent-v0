@@ -1,0 +1,7 @@
+{
+  "projects": [
+    { "name": "api", "status": "ok", "url": "https://example.test/api", "updated_at": "2026-12-30T09:00:00Z" },
+    { "name": "worker", "status": "degraded", "detail": "queue depth above threshold" },
+    { "name": "importer", "status": "down", "detail": "last run failed at 08:12" }
+  ]
+}
